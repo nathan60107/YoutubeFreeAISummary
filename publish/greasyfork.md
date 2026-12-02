@@ -14,7 +14,7 @@
 
 - [ ] 確認 `package.json` 的 `version` 是要發佈的版本（目前 **0.10.0**）
 - [ ] 重新執行 `npm run build-prod-gf`（`dist/` 內現有檔案的 build number 停在舊 commit，且 header 內的 icon URL 帶 commit SHA）
-- [ ] 確認 `main` 分支已推上 GitHub —— header 內的 `@icon` / `@resource` 都指向 `raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg`，沒推上去圖示會 404；第 2 節說明文內的 `assets/summarize-button.png`（英文）與 `assets/summarize-button.zh-TW.png`（中文）同理
+- [ ] 確認 `main` 分支已推上 GitHub —— header 內的 `@icon` / `@resource` 都指向 `raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg`，沒推上去圖示會 404；第 2 節說明文內的 `assets/summarize-button.png`、`assets/thumbnail-button.png`（英文）與 `assets/summarize-button.zh-TW.png`、`assets/thumbnail-button.zh-TW.png`（中文）同理
 
 > **關於 `@downloadURL` / `@updateURL`**：gf 版建置刻意不輸出這兩個 key。Greasy Fork 官方說明明確指出會移除它們——
 > 「Greasy Fork will strip these keys, which makes any script installed from Greasy Fork only update from Greasy Fork」——

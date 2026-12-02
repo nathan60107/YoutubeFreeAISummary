@@ -6,6 +6,10 @@
 
 安裝後，影片頁的喜歡／不喜歡按鈕旁會出現**摘要**按鈕（紅框處），按一下就開始。
 
+![影片縮圖上的摘要按鈕](https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/thumbnail-button.zh-TW.png)
+
+不必開啟影片也行：滑鼠移到任何影片縮圖上，角落就會浮現**摘要**按鈕（紅框處），直接摘要那部影片。
+
 ## 功能特色
 
 - **完全免費** — 不需要 API 金鑰、不需付費、也不需訂閱，你只要已登入所選的 AI 服務

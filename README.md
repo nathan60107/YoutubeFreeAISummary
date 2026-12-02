@@ -13,6 +13,10 @@ It is built to solve the two problems other summary scripts run into: they can't
 
 Once installed, a **Summarize** button (outlined in red) appears next to the like / dislike buttons on the video page. One press and it starts.
 
+![The Summarize button on a video thumbnail](./assets/thumbnail-button.png)
+
+You don't even have to open the video: hover any thumbnail and a **Summarize** button pops up in its corner (outlined in red) to summarize that video right there.
+
 ## Features
 
 - **Completely free** — No API key, no payment, no subscription; you only need to be logged into the AI service you picked
