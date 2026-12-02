@@ -1,3 +1,6 @@
+# 0.14.1
+- Fix Google AI Studio sometimes answering "Permission denied. Please check your account permissions and project settings." (or not running at all): the prompt is now sent only after the AI's page has finished loading, instead of the moment its send button appears, and sent again if the page ignored it. This applies to every supported AI
+
 # 0.14.0
 - Pick subtitles more sensibly: creator-uploaded tracks are preferred over auto-generated ones, Traditional and Simplified Chinese (including Cantonese) are told apart, and with no preferred languages set the script now takes the video's best track instead of guessing from the browser language; on auto-dubbed videos that's the original-language track, not one transcribed from a dub
 - Honor the preferred subtitle languages in the tab that opens for videos the thumbnail button can't read directly, instead of taking whichever track the player happened to turn on

@@ -10,7 +10,7 @@
 // @name:pt-BR         Resumo de YouTube com IA grátis
 // @name:ru            Бесплатное AI-резюме YouTube
 // @namespace         https://github.com/nathan60107/YoutubeFreeAISummary
-// @version           0.14.0
+// @version           0.14.1
 // @description       Capture a YouTube video's on-page subtitles and send them straight to your chosen AI (AI Studio, Gemini, ChatGPT, Claude, or Grok) for a free summary
 // @description:zh-TW  擷取 YouTube 影片頁面上的字幕，直接送到你選擇的 AI（AI Studio、Gemini、ChatGPT、Claude 或 Grok）做免費摘要
 // @description:zh-CN  抓取 YouTube 视频页面上的字幕，直接发送到你选择的 AI（AI Studio、Gemini、ChatGPT、Claude 或 Grok）做免费摘要
@@ -26,7 +26,7 @@
 // @license           MIT
 // @author            nathan60107
 // @copyright         nathan60107 (https://github.com/nathan60107)
-// @icon              https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=a57ea6f
+// @icon              https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=12c6c3c
 // @match             *://*.youtube.com/*
 // @match             *://aistudio.google.com/*
 // @match             *://gemini.google.com/*
@@ -45,7 +45,7 @@
 // @grant             GM.openInTab
 // @grant             unsafeWindow
 // @noframes
-// @resource          img-icon https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=a57ea6f
+// @resource          img-icon https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=12c6c3c
 // @require           https://cdn.jsdelivr.net/npm/@sv443-network/userutils@6.3.0/dist/index.global.js
 // ==/UserScript==
 
@@ -86,7 +86,7 @@
 
     const modeRaw = "production";
     const hostRaw = "greasyfork";
-    const buildNumberRaw = "a57ea6f";
+    const buildNumberRaw = "12c6c3c";
     /** The mode in which the script was built (production or development) */
     const mode = (modeRaw.match(/^#{{.+}}$/) ? "production" : modeRaw);
     /** Path to the GitHub repo in the format "User/Repo" */
@@ -1986,7 +1986,12 @@
                 if (payload.autoSubmit) {
                     if (provider.settleBeforeSubmit)
                         input = yield settleBeforeSubmit(provider, input, payload.prompt);
+                    // These apps enable their send button before they've finished loading; a prompt sent in that
+                    // window can fail (AI Studio: "Permission denied. Please check your account permissions and
+                    // project settings.") or be ignored. Wait out the start-up requests, then make sure it went.
+                    yield waitForNetworkIdle();
                     yield submitPrompt(provider, input);
+                    yield resubmitIfIgnored(provider, input);
                 }
                 else {
                     log("Auto-submit disabled; leaving the prompt for review.");
@@ -2038,6 +2043,53 @@
             quietTimer = window.setTimeout(finish, quietMs);
             const hardCap = window.setTimeout(finish, maxMs);
         });
+    }
+    /**
+     * Resolves once no XHR/fetch request has completed for `quietMs` (the page's start-up requests are
+     * done), or after `maxMs` regardless. Uses the Resource Timing buffer, which also lists requests
+     * that finished before this was called, so it works however late the userscript got here.
+     */
+    function waitForNetworkIdle() {
+        return __awaiter(this, arguments, void 0, function* (quietMs = 1000, maxMs = 10000) {
+            const countRequests = () => performance.getEntriesByType("resource")
+                .filter(e => {
+                const type = e.initiatorType;
+                return type === "xmlhttprequest" || type === "fetch";
+            }).length;
+            const start = Date.now();
+            let last = countRequests();
+            let quietSince = Date.now();
+            while (Date.now() - quietSince < quietMs && Date.now() - start < maxMs) {
+                yield new Promise(r => setTimeout(r, 100));
+                const count = countRequests();
+                if (count !== last) {
+                    last = count;
+                    quietSince = Date.now();
+                }
+            }
+        });
+    }
+    /**
+     * A prompt sent too early can be ignored outright: it stays in the box and nothing runs. Checks for
+     * that once and submits again. Every provider empties its box once a prompt is sent, so this only
+     * resubmits while the box still holds text — never while a reply is running (when the send button
+     * has turned into "Stop").
+     */
+    function resubmitIfIgnored(provider, input) {
+        return __awaiter(this, void 0, void 0, function* () {
+            yield new Promise(r => setTimeout(r, 2000));
+            const field = input.isConnected ? input : yield waitForInput(provider);
+            if (!field || !fieldHasText(provider, field))
+                return;
+            log(`${provider.label} didn't send the prompt; submitting again.`);
+            yield submitPrompt(provider, field);
+        });
+    }
+    /** Whether a provider's prompt field currently holds any non-whitespace text. */
+    function fieldHasText(provider, field) {
+        return provider.inputKind === "textarea"
+            ? field.value.trim().length > 0
+            : hasText(field);
     }
     /** Waits (generously — these apps load slowly) for any candidate prompt input to appear. */
     function waitForInput(provider) {

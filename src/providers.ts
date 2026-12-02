@@ -213,7 +213,12 @@ export async function initProviderTarget(provider: AiProvider): Promise<void> {
     if(payload.autoSubmit) {
       if(provider.settleBeforeSubmit)
         input = await settleBeforeSubmit(provider, input, payload.prompt);
+      // These apps enable their send button before they've finished loading; a prompt sent in that
+      // window can fail (AI Studio: "Permission denied. Please check your account permissions and
+      // project settings.") or be ignored. Wait out the start-up requests, then make sure it went.
+      await waitForNetworkIdle();
       await submitPrompt(provider, input);
+      await resubmitIfIgnored(provider, input);
     }
     else {
       log("Auto-submit disabled; leaving the prompt for review.");
@@ -264,6 +269,53 @@ function waitForDomQuiet(quietMs = 450, maxMs = 6000): Promise<void> {
     quietTimer = window.setTimeout(finish, quietMs);
     const hardCap = window.setTimeout(finish, maxMs);
   });
+}
+
+/**
+ * Resolves once no XHR/fetch request has completed for `quietMs` (the page's start-up requests are
+ * done), or after `maxMs` regardless. Uses the Resource Timing buffer, which also lists requests
+ * that finished before this was called, so it works however late the userscript got here.
+ */
+async function waitForNetworkIdle(quietMs = 1000, maxMs = 10_000): Promise<void> {
+  const countRequests = () => performance.getEntriesByType("resource")
+    .filter(e => {
+      const type = (e as PerformanceResourceTiming).initiatorType;
+      return type === "xmlhttprequest" || type === "fetch";
+    }).length;
+
+  const start = Date.now();
+  let last = countRequests();
+  let quietSince = Date.now();
+  while(Date.now() - quietSince < quietMs && Date.now() - start < maxMs) {
+    await new Promise(r => setTimeout(r, 100));
+    const count = countRequests();
+    if(count !== last) {
+      last = count;
+      quietSince = Date.now();
+    }
+  }
+}
+
+/**
+ * A prompt sent too early can be ignored outright: it stays in the box and nothing runs. Checks for
+ * that once and submits again. Every provider empties its box once a prompt is sent, so this only
+ * resubmits while the box still holds text — never while a reply is running (when the send button
+ * has turned into "Stop").
+ */
+async function resubmitIfIgnored(provider: AiProvider, input: HTMLElement): Promise<void> {
+  await new Promise(r => setTimeout(r, 2000));
+  const field = input.isConnected ? input : await waitForInput(provider);
+  if(!field || !fieldHasText(provider, field))
+    return;
+  log(`${provider.label} didn't send the prompt; submitting again.`);
+  await submitPrompt(provider, field);
+}
+
+/** Whether a provider's prompt field currently holds any non-whitespace text. */
+function fieldHasText(provider: AiProvider, field: HTMLElement): boolean {
+  return provider.inputKind === "textarea"
+    ? (field as HTMLTextAreaElement).value.trim().length > 0
+    : hasText(field);
 }
 
 /** Waits (generously — these apps load slowly) for any candidate prompt input to appear. */
