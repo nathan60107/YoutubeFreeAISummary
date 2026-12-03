@@ -5,7 +5,7 @@
 
 import { config } from "./config";
 import { reportFailure } from "./feedback";
-import { t } from "./i18n";
+import { getActiveLanguage, resolveLanguage, setActiveLanguage, t } from "./i18n";
 import { gearIcon, loadingIcon, sparkleIcon } from "./icons";
 import { getProviderById } from "./providers";
 import { openSettings } from "./settings";
@@ -45,7 +45,26 @@ export function initYoutube() {
   window.addEventListener("yt-navigate-finish", syncButtonForPage);
   // Re-label the button in place when the user changes the interface language in settings.
   window.addEventListener("yfas-lang-changed", relabelButton);
+  // The label names the chosen AI, which a settings change may have switched.
+  window.addEventListener("yfas-config-changed", relabelButton);
+  // Settings saved in another tab: pick them up when this tab comes back into view.
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState === "visible")
+      void applySettingsFromOtherTabs();
+  });
   syncButtonForPage();
+}
+
+/** Reloads the settings and, if another tab changed them, updates this tab's live UI to match. */
+async function applySettingsFromOtherTabs(): Promise<void> {
+  if(!await config.reload())
+    return;
+  window.dispatchEvent(new Event("yfas-config-changed"));
+  const lang = resolveLanguage(config.getData().language);
+  if(lang !== getActiveLanguage()) {
+    setActiveLanguage(lang);
+    window.dispatchEvent(new Event("yfas-lang-changed"));
+  }
 }
 
 /** Whether the current location is a page that should carry the summary button. */
@@ -105,7 +124,7 @@ function scheduleSettleCheck() {
   }, settleMs);
 }
 
-/** Re-applies the current interface language to an already-injected button (after a language change). */
+/** Re-applies the current language and chosen AI to an already-injected button (after a settings change). */
 function relabelButton() {
   const split = document.getElementById(btnId);
   if(!split)
@@ -152,7 +171,7 @@ function addSummaryButton(likeDislike: HTMLElement) {
   const mainBtn = split.querySelector<HTMLButtonElement>(".yfas-main")!;
   const gearBtn = split.querySelector<HTMLButtonElement>(".yfas-settings")!;
   onInteraction(mainBtn, () => void onSummaryClick(mainBtn));
-  onInteraction(gearBtn, () => openSettings());
+  onInteraction(gearBtn, () => void openSettings());
 
   likeDislike.before(split);
   void watchCaptionAvailability(mainBtn);

@@ -46,6 +46,10 @@ export const de: Translations = {
   "feedback.debug.issue": "Zum Issue-Tracker ↗",
   "feedback.close": "Schließen",
 
+  "settingsLoad.title": "Einstellungen konnten nicht geladen werden",
+  "settingsLoad.message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden, daher verwendet diese Seite vorerst die Standardeinstellungen. Deine gespeicherten Einstellungen wurden nicht verändert: Lade die Seite neu, um es erneut zu versuchen. Wenn du auf dieser Seite Einstellungen speicherst, ersetzen sie die gespeicherten.",
+  "settingsLoad.debugLead": "Bitte hilf mit, das Problem zu melden, damit es behoben werden kann:",
+
   "notice.title": "Keine Untertitel gefunden",
 
   "error.noCaptions": "Für dieses Video wurden keine Untertitel/Übersetzungen gefunden, daher kann es nicht zusammengefasst werden. Stelle sicher, dass das Video Untertitel hat, lade die Seite neu und versuche es erneut.",

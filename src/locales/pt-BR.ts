@@ -46,6 +46,10 @@ export const ptBR: Translations = {
   "feedback.debug.issue": "Ir ao rastreador de problemas ↗",
   "feedback.close": "Fechar",
 
+  "settingsLoad.title": "Não foi possível carregar as configurações",
+  "settingsLoad.message": "Não foi possível ler suas configurações salvas, então esta página está usando as configurações padrão por enquanto. Suas configurações salvas não foram alteradas: recarregue a página para tentar novamente. Se você salvar as configurações nesta página, elas substituirão as salvas.",
+  "settingsLoad.debugLead": "Ajude a relatar este problema para que ele possa ser corrigido:",
+
   "notice.title": "Nenhuma legenda encontrada",
 
   "error.noCaptions": "Não foram encontradas legendas/traduções para este vídeo, então não é possível resumi-lo. Verifique se o vídeo tem legendas, atualize a página e tente novamente.",

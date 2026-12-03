@@ -54,6 +54,7 @@ function getChannelName(): string {
  * @throws if capture itself fails (the caller is expected to report the error).
  */
 export async function captureAndHandoff(preferPickedTrack = false): Promise<boolean> {
+  await config.reload(); // pick up settings saved from another tab since this one loaded
   const cfg = config.getData();
   const preferredLangs = cfg.preferredLangs.split(",").map(s => s.trim()).filter(Boolean);
 

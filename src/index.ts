@@ -1,7 +1,7 @@
 import { isAutoSummaryRequest, runAutoSummary } from "./auto-summarize";
 import { config, initConfig } from "./config";
 import { buildNumber, mode, scriptInfo } from "./constants";
-import { clearFailureCount } from "./feedback";
+import { clearFailureCount, reportSettingsLoadFailure } from "./feedback";
 import { initI18n, t } from "./i18n";
 import { installTimedtextInterceptor } from "./intercept";
 import { initObservers } from "./observers";
@@ -10,13 +10,16 @@ import { addStyle, domLoaded } from "./utils";
 import { initYoutube } from "./youtube";
 import { getProviderByHost, initProviderTarget } from "./providers";
 
+/** Why the saved settings couldn't be loaded, if they couldn't; reported once the DOM is ready. */
+let configLoadProblem: string | null = null;
+
 /** Runs when the userscript is loaded initially */
 async function init() {
   // Must run at document-start, before the YouTube player issues its timedtext requests.
   if(location.hostname.endsWith("youtube.com"))
     installTimedtextInterceptor();
 
-  await initConfig();
+  configLoadProblem = await initConfig();
   // Resolve the interface language now that the saved config (and its `language` field) is loaded.
   initI18n(config.getData().language);
 
@@ -46,6 +49,9 @@ async function run() {
     // The script matches YouTube and every supported AI provider - run only the relevant side.
     if(location.hostname.endsWith("youtube.com")) {
       initYoutube();
+      // Only the YouTube side uses the settings, so that's where a load problem is worth telling.
+      if(configLoadProblem)
+        reportSettingsLoadFailure(configLoadProblem);
     }
     else {
       const provider = getProviderByHost(location.hostname);

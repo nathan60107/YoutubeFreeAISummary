@@ -62,6 +62,21 @@ export function notify(message: string): void {
   showModal({ title: t("notice.title"), role: "dialog", message, escalate: false });
 }
 
+/**
+ * Tells the user their saved settings couldn't be read, so this page is running on the defaults.
+ * Shows the debug report right away (rather than on a repeat): it's the only way we hear about it.
+ */
+export function reportSettingsLoadFailure(problem: string): void {
+  showModal({
+    title: t("settingsLoad.title"),
+    role: "alertdialog",
+    message: t("settingsLoad.message"),
+    context: `config:load: ${problem}`,
+    escalate: true,
+    debugLead: t("settingsLoad.debugLead"),
+  });
+}
+
 /** Clears the persisted failure counter. Exposed for the dev-only "reset" menu command. */
 export async function clearFailureCount(): Promise<void> {
   await GM.deleteValue(failuresKey);
@@ -129,6 +144,8 @@ interface ModalOptions {
   context?: string;
   /** When true, appends the copyable debug report + issue-tracker prompt. */
   escalate: boolean;
+  /** Text above the debug report. Defaults to the "this keeps happening" lead. */
+  debugLead?: string;
 }
 
 /** Builds and shows the modal. Only one is shown at a time. */
@@ -145,7 +162,7 @@ function showModal(opts: ModalOptions): void {
       <p class="yfas-fb-msg"></p>
       ${escalate ? `
         <div class="yfas-fb-debug">
-          <p class="yfas-fb-debug-lead">${t("feedback.debug.lead")}</p>
+          <p class="yfas-fb-debug-lead">${opts.debugLead ?? t("feedback.debug.lead")}</p>
           <ol class="yfas-fb-steps">
             <li>${t("feedback.debug.step1")}</li>
             <li>${t("feedback.debug.step2")}</li>

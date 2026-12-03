@@ -126,6 +126,7 @@ async function onThumbClick(btn: HTMLElement, videoId: string): Promise<void> {
     return;
   setBusy(btn, true);
   try {
+    await config.reload(); // pick up settings saved from another tab since this one loaded
     const cfg = config.getData();
     const preferredLangs = cfg.preferredLangs.split(",").map(s => s.trim()).filter(Boolean);
     const opts = {
@@ -210,6 +211,8 @@ export function initThumbnailButtons(): void {
   addStyle(thumbnailStyle, "yfas-thumb");
   applyPosition();
   window.addEventListener("yfas-config-changed", applyPosition);
+  // The label names the chosen AI, which a settings change may have switched.
+  window.addEventListener("yfas-config-changed", relabelButtons);
   // Event delegation over the whole body: cheaper than observing every list container, and it
   // naturally covers thumbnails added later by SPA navigation and infinite scroll.
   document.body.addEventListener("pointerover", onPointerOver, { capture: true, passive: true });

@@ -46,6 +46,10 @@ export const ja: Translations = {
   "feedback.debug.issue": "問題報告ページへ ↗",
   "feedback.close": "閉じる",
 
+  "settingsLoad.title": "設定を読み込めませんでした",
+  "settingsLoad.message": "保存された設定を読み取れなかったため、このページでは一時的に既定の設定を使用しています。保存された設定は変更されていません。ページを再読み込みすると再試行できます。このページで設定を保存すると、保存済みの設定が置き換えられます。",
+  "settingsLoad.debugLead": "修正のため、この問題の報告にご協力ください：",
+
   "notice.title": "字幕が見つかりません",
 
   "error.noCaptions": "この動画の字幕／翻訳が見つからないため、要約できません。動画に字幕があることを確認し、ページを再読み込みしてからもう一度お試しください。",

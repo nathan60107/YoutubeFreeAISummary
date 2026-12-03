@@ -46,6 +46,10 @@ export const ko: Translations = {
   "feedback.debug.issue": "이슈 트래커로 이동 ↗",
   "feedback.close": "닫기",
 
+  "settingsLoad.title": "설정을 불러올 수 없음",
+  "settingsLoad.message": "저장된 설정을 읽을 수 없어 이 페이지에서는 임시로 기본 설정을 사용합니다. 저장된 설정은 변경되지 않았으니 페이지를 새로고침해 다시 시도하세요. 이 페이지에서 설정을 저장하면 저장된 설정이 대체됩니다.",
+  "settingsLoad.debugLead": "문제 해결을 위해 신고에 협조해 주세요:",
+
   "notice.title": "자막을 찾을 수 없습니다",
 
   "error.noCaptions": "이 동영상의 자막/번역을 찾을 수 없어 요약할 수 없습니다. 동영상에 자막이 있는지 확인한 뒤 새로고침하고 다시 시도해 주세요.",

@@ -57,6 +57,11 @@ export const en = {
   "feedback.debug.issue": "Go to the issue tracker ↗",
   "feedback.close": "Close",
 
+  // Shown when the saved settings can't be read
+  "settingsLoad.title": "Couldn't load your settings",
+  "settingsLoad.message": "Your saved settings couldn't be read, so this page is using the default settings for now. Your saved settings have not been changed: refresh the page to try again. If you save settings on this page, they will replace the saved ones.",
+  "settingsLoad.debugLead": "Please help report this so it can be fixed:",
+
   // Notice modal — an expected, non-error condition (e.g. a video simply has no captions)
   "notice.title": "No captions found",
 

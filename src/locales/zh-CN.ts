@@ -46,6 +46,10 @@ export const zhCN: Translations = {
   "feedback.debug.issue": "前往问题反馈页 ↗",
   "feedback.close": "关闭",
 
+  "settingsLoad.title": "无法加载设置",
+  "settingsLoad.message": "无法读取你保存的设置，所以此页面暂时使用默认设置。你保存的设置没有被改动，刷新页面即可重试。如果在此页面保存设置，将会替换原先保存的设置。",
+  "settingsLoad.debugLead": "请协助反馈这个问题，以便修复：",
+
   "notice.title": "找不到字幕",
 
   "error.noCaptions": "找不到这部视频的字幕／翻译，无法摘要。请确认视频有字幕，刷新页面后再试一次。",

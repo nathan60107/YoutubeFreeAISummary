@@ -16,8 +16,11 @@ import { addStyle, setInnerHtml } from "./utils";
 const overlayId = "yfas-settings-overlay";
 const styleRef = "yfas-settings";
 
-/** Opens the settings modal, prefilled from the current config. */
-export function openSettings(): void {
+/** Opens the settings modal, prefilled from the saved config. */
+export async function openSettings(): Promise<void> {
+  // Re-read first: prefilling from settings this tab loaded earlier, then saving, would overwrite
+  // whatever was saved from another tab in the meantime.
+  await config.reload();
   const data = config.getData();
 
   const handle = openModal({

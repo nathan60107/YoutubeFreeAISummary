@@ -1,3 +1,7 @@
+# 0.14.2
+- Fix settings (especially a custom prompt) sometimes going back to the defaults. Settings that can't be read are no longer overwritten with the defaults: the page uses the defaults for the moment, tells you why, and leaves your saved settings alone
+- Pick up settings saved in another tab: a YouTube tab that was already open now uses your latest settings instead of the ones it loaded with, and opening its settings panel no longer brings back the old values (saving them used to undo the change made in the other tab)
+
 # 0.14.1
 - Fix Google AI Studio sometimes answering "Permission denied. Please check your account permissions and project settings." (or not running at all): the prompt is now sent only after the AI's page has finished loading, instead of the moment its send button appears, and sent again if the page ignored it. This applies to every supported AI
 

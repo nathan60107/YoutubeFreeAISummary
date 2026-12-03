@@ -46,6 +46,10 @@ export const es: Translations = {
   "feedback.debug.issue": "Ir al gestor de incidencias ↗",
   "feedback.close": "Cerrar",
 
+  "settingsLoad.title": "No se pudo cargar la configuración",
+  "settingsLoad.message": "No se pudo leer tu configuración guardada, así que esta página usa por ahora la configuración predeterminada. Tu configuración guardada no se ha modificado: recarga la página para volver a intentarlo. Si guardas la configuración en esta página, reemplazará la guardada.",
+  "settingsLoad.debugLead": "Ayúdanos a reportarlo para poder solucionarlo:",
+
   "notice.title": "No se encontraron subtítulos",
 
   "error.noCaptions": "No se encontraron subtítulos ni traducciones para este vídeo, así que no se puede resumir. Asegúrate de que el vídeo tenga subtítulos, actualiza la página e inténtalo de nuevo.",

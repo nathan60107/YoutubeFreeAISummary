@@ -46,6 +46,10 @@ export const fr: Translations = {
   "feedback.debug.issue": "Aller au suivi des problèmes ↗",
   "feedback.close": "Fermer",
 
+  "settingsLoad.title": "Impossible de charger les paramètres",
+  "settingsLoad.message": "Vos paramètres enregistrés n'ont pas pu être lus : cette page utilise pour l'instant les paramètres par défaut. Vos paramètres enregistrés n'ont pas été modifiés ; actualisez la page pour réessayer. Si vous enregistrez les paramètres sur cette page, ils remplaceront ceux enregistrés.",
+  "settingsLoad.debugLead": "Aidez-nous à signaler ce problème pour qu'il soit corrigé :",
+
   "notice.title": "Aucun sous-titre trouvé",
 
   "error.noCaptions": "Aucun sous-titre ni traduction n’a été trouvé pour cette vidéo, elle ne peut donc pas être résumée. Assurez-vous que la vidéo a des sous-titres, puis actualisez et réessayez.",

@@ -10,7 +10,7 @@
 // @name:pt-BR         Resumo de YouTube com IA grátis
 // @name:ru            Бесплатное AI-резюме YouTube
 // @namespace         https://github.com/nathan60107/YoutubeFreeAISummary
-// @version           0.14.1
+// @version           0.14.2
 // @description       Capture a YouTube video's on-page subtitles and send them straight to your chosen AI (AI Studio, Gemini, ChatGPT, Claude, or Grok) for a free summary
 // @description:zh-TW  擷取 YouTube 影片頁面上的字幕，直接送到你選擇的 AI（AI Studio、Gemini、ChatGPT、Claude 或 Grok）做免費摘要
 // @description:zh-CN  抓取 YouTube 视频页面上的字幕，直接发送到你选择的 AI（AI Studio、Gemini、ChatGPT、Claude 或 Grok）做免费摘要
@@ -26,7 +26,7 @@
 // @license           MIT
 // @author            nathan60107
 // @copyright         nathan60107 (https://github.com/nathan60107)
-// @icon              https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=12c6c3c
+// @icon              https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=5f34498
 // @match             *://*.youtube.com/*
 // @match             *://aistudio.google.com/*
 // @match             *://gemini.google.com/*
@@ -45,7 +45,7 @@
 // @grant             GM.openInTab
 // @grant             unsafeWindow
 // @noframes
-// @resource          img-icon https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=12c6c3c
+// @resource          img-icon https://raw.githubusercontent.com/nathan60107/YoutubeFreeAISummary/main/assets/icon.svg?b=5f34498
 // @require           https://cdn.jsdelivr.net/npm/@sv443-network/userutils@6.3.0/dist/index.global.js
 // ==/UserScript==
 
@@ -86,7 +86,7 @@
 
     const modeRaw = "production";
     const hostRaw = "greasyfork";
-    const buildNumberRaw = "12c6c3c";
+    const buildNumberRaw = "5f34498";
     /** The mode in which the script was built (production or development) */
     const mode = (modeRaw.match(/^#{{.+}}$/) ? "production" : modeRaw);
     /** Path to the GitHub repo in the format "User/Repo" */
@@ -178,6 +178,10 @@
         "feedback.debug.copyFailed": "Copy failed, please select manually",
         "feedback.debug.issue": "Go to the issue tracker ↗",
         "feedback.close": "Close",
+        // Shown when the saved settings can't be read
+        "settingsLoad.title": "Couldn't load your settings",
+        "settingsLoad.message": "Your saved settings couldn't be read, so this page is using the default settings for now. Your saved settings have not been changed: refresh the page to try again. If you save settings on this page, they will replace the saved ones.",
+        "settingsLoad.debugLead": "Please help report this so it can be fixed:",
         // Notice modal — an expected, non-error condition (e.g. a video simply has no captions)
         "notice.title": "No captions found",
         // Error messages shown in the feedback modal
@@ -247,6 +251,9 @@
         "feedback.debug.copyFailed": "複製失敗，請手動選取",
         "feedback.debug.issue": "前往問題回報頁 ↗",
         "feedback.close": "關閉",
+        "settingsLoad.title": "無法載入設定",
+        "settingsLoad.message": "無法讀取你儲存的設定，所以這個頁面暫時使用預設設定。你儲存的設定沒有被更動，重新整理頁面即可再試一次。如果在這個頁面儲存設定，會取代原本儲存的設定。",
+        "settingsLoad.debugLead": "請協助回報這個問題，以便修正：",
         "notice.title": "找不到字幕",
         "error.noCaptions": "找不到這部影片的字幕／翻譯，無法摘要。請確認影片有字幕，重新整理頁面後再試一次。",
         "error.noInput": "在 %1 找不到輸入框，可能是頁面尚未載入完成或版面改版。請重新整理頁面後再試一次。",
@@ -310,6 +317,9 @@
         "feedback.debug.copyFailed": "复制失败，请手动选取",
         "feedback.debug.issue": "前往问题反馈页 ↗",
         "feedback.close": "关闭",
+        "settingsLoad.title": "无法加载设置",
+        "settingsLoad.message": "无法读取你保存的设置，所以此页面暂时使用默认设置。你保存的设置没有被改动，刷新页面即可重试。如果在此页面保存设置，将会替换原先保存的设置。",
+        "settingsLoad.debugLead": "请协助反馈这个问题，以便修复：",
         "notice.title": "找不到字幕",
         "error.noCaptions": "找不到这部视频的字幕／翻译，无法摘要。请确认视频有字幕，刷新页面后再试一次。",
         "error.noInput": "在 %1 找不到输入框，可能是页面尚未加载完成或版面改版。请刷新页面后再试一次。",
@@ -373,6 +383,9 @@
         "feedback.debug.copyFailed": "コピーに失敗しました。手動で選択してください",
         "feedback.debug.issue": "問題報告ページへ ↗",
         "feedback.close": "閉じる",
+        "settingsLoad.title": "設定を読み込めませんでした",
+        "settingsLoad.message": "保存された設定を読み取れなかったため、このページでは一時的に既定の設定を使用しています。保存された設定は変更されていません。ページを再読み込みすると再試行できます。このページで設定を保存すると、保存済みの設定が置き換えられます。",
+        "settingsLoad.debugLead": "修正のため、この問題の報告にご協力ください：",
         "notice.title": "字幕が見つかりません",
         "error.noCaptions": "この動画の字幕／翻訳が見つからないため、要約できません。動画に字幕があることを確認し、ページを再読み込みしてからもう一度お試しください。",
         "error.noInput": "%1 で入力欄が見つかりませんでした。ページの読み込みが完了していないか、レイアウトが変更された可能性があります。ページを再読み込みしてもう一度お試しください。",
@@ -436,6 +449,9 @@
         "feedback.debug.copyFailed": "복사 실패, 직접 선택해 주세요",
         "feedback.debug.issue": "이슈 트래커로 이동 ↗",
         "feedback.close": "닫기",
+        "settingsLoad.title": "설정을 불러올 수 없음",
+        "settingsLoad.message": "저장된 설정을 읽을 수 없어 이 페이지에서는 임시로 기본 설정을 사용합니다. 저장된 설정은 변경되지 않았으니 페이지를 새로고침해 다시 시도하세요. 이 페이지에서 설정을 저장하면 저장된 설정이 대체됩니다.",
+        "settingsLoad.debugLead": "문제 해결을 위해 신고에 협조해 주세요:",
         "notice.title": "자막을 찾을 수 없습니다",
         "error.noCaptions": "이 동영상의 자막/번역을 찾을 수 없어 요약할 수 없습니다. 동영상에 자막이 있는지 확인한 뒤 새로고침하고 다시 시도해 주세요.",
         "error.noInput": "%1에서 입력창을 찾지 못했습니다. 페이지 로딩이 끝나지 않았거나 레이아웃이 바뀌었을 수 있습니다. 새로고침한 후 다시 시도해 주세요.",
@@ -499,6 +515,9 @@
         "feedback.debug.copyFailed": "Error al copiar, selecciónalo manualmente",
         "feedback.debug.issue": "Ir al gestor de incidencias ↗",
         "feedback.close": "Cerrar",
+        "settingsLoad.title": "No se pudo cargar la configuración",
+        "settingsLoad.message": "No se pudo leer tu configuración guardada, así que esta página usa por ahora la configuración predeterminada. Tu configuración guardada no se ha modificado: recarga la página para volver a intentarlo. Si guardas la configuración en esta página, reemplazará la guardada.",
+        "settingsLoad.debugLead": "Ayúdanos a reportarlo para poder solucionarlo:",
         "notice.title": "No se encontraron subtítulos",
         "error.noCaptions": "No se encontraron subtítulos ni traducciones para este vídeo, así que no se puede resumir. Asegúrate de que el vídeo tenga subtítulos, actualiza la página e inténtalo de nuevo.",
         "error.noInput": "No se encontró el cuadro de texto en %1. Puede que la página no haya terminado de cargar o que su diseño haya cambiado. Actualiza la página e inténtalo de nuevo.",
@@ -562,6 +581,9 @@
         "feedback.debug.copyFailed": "Échec de la copie, sélectionnez manuellement",
         "feedback.debug.issue": "Aller au suivi des problèmes ↗",
         "feedback.close": "Fermer",
+        "settingsLoad.title": "Impossible de charger les paramètres",
+        "settingsLoad.message": "Vos paramètres enregistrés n'ont pas pu être lus : cette page utilise pour l'instant les paramètres par défaut. Vos paramètres enregistrés n'ont pas été modifiés ; actualisez la page pour réessayer. Si vous enregistrez les paramètres sur cette page, ils remplaceront ceux enregistrés.",
+        "settingsLoad.debugLead": "Aidez-nous à signaler ce problème pour qu'il soit corrigé :",
         "notice.title": "Aucun sous-titre trouvé",
         "error.noCaptions": "Aucun sous-titre ni traduction n’a été trouvé pour cette vidéo, elle ne peut donc pas être résumée. Assurez-vous que la vidéo a des sous-titres, puis actualisez et réessayez.",
         "error.noInput": "Impossible de trouver le champ de saisie sur %1 — la page n’a peut-être pas fini de charger, ou sa mise en page a changé. Veuillez actualiser et réessayer.",
@@ -625,6 +647,9 @@
         "feedback.debug.copyFailed": "Kopieren fehlgeschlagen, bitte manuell auswählen",
         "feedback.debug.issue": "Zum Issue-Tracker ↗",
         "feedback.close": "Schließen",
+        "settingsLoad.title": "Einstellungen konnten nicht geladen werden",
+        "settingsLoad.message": "Deine gespeicherten Einstellungen konnten nicht gelesen werden, daher verwendet diese Seite vorerst die Standardeinstellungen. Deine gespeicherten Einstellungen wurden nicht verändert: Lade die Seite neu, um es erneut zu versuchen. Wenn du auf dieser Seite Einstellungen speicherst, ersetzen sie die gespeicherten.",
+        "settingsLoad.debugLead": "Bitte hilf mit, das Problem zu melden, damit es behoben werden kann:",
         "notice.title": "Keine Untertitel gefunden",
         "error.noCaptions": "Für dieses Video wurden keine Untertitel/Übersetzungen gefunden, daher kann es nicht zusammengefasst werden. Stelle sicher, dass das Video Untertitel hat, lade die Seite neu und versuche es erneut.",
         "error.noInput": "Das Eingabefeld auf %1 wurde nicht gefunden – die Seite ist möglicherweise noch nicht fertig geladen oder ihr Layout hat sich geändert. Bitte lade die Seite neu und versuche es erneut.",
@@ -688,6 +713,9 @@
         "feedback.debug.copyFailed": "Falha ao copiar, selecione manualmente",
         "feedback.debug.issue": "Ir ao rastreador de problemas ↗",
         "feedback.close": "Fechar",
+        "settingsLoad.title": "Não foi possível carregar as configurações",
+        "settingsLoad.message": "Não foi possível ler suas configurações salvas, então esta página está usando as configurações padrão por enquanto. Suas configurações salvas não foram alteradas: recarregue a página para tentar novamente. Se você salvar as configurações nesta página, elas substituirão as salvas.",
+        "settingsLoad.debugLead": "Ajude a relatar este problema para que ele possa ser corrigido:",
         "notice.title": "Nenhuma legenda encontrada",
         "error.noCaptions": "Não foram encontradas legendas/traduções para este vídeo, então não é possível resumi-lo. Verifique se o vídeo tem legendas, atualize a página e tente novamente.",
         "error.noInput": "Não foi possível encontrar o campo de entrada em %1 — a página pode não ter terminado de carregar, ou seu layout mudou. Atualize a página e tente novamente.",
@@ -751,6 +779,9 @@
         "feedback.debug.copyFailed": "Не удалось скопировать, выделите вручную",
         "feedback.debug.issue": "Перейти в трекер задач ↗",
         "feedback.close": "Закрыть",
+        "settingsLoad.title": "Не удалось загрузить настройки",
+        "settingsLoad.message": "Не удалось прочитать сохранённые настройки, поэтому на этой странице пока используются настройки по умолчанию. Сохранённые настройки не изменены: обновите страницу, чтобы попробовать снова. Если сохранить настройки на этой странице, они заменят сохранённые.",
+        "settingsLoad.debugLead": "Помогите сообщить об этой проблеме, чтобы её исправили:",
         "notice.title": "Субтитры не найдены",
         "error.noCaptions": "Для этого видео не найдены субтитры или перевод, поэтому его нельзя резюмировать. Убедитесь, что у видео есть субтитры, обновите страницу и попробуйте снова.",
         "error.noInput": "Не удалось найти поле ввода на %1 — возможно, страница не догрузилась или её вёрстка изменилась. Обновите страницу и попробуйте снова.",
@@ -1252,6 +1283,20 @@
     function notify(message) {
         showModal({ title: t("notice.title"), role: "dialog", message, escalate: false });
     }
+    /**
+     * Tells the user their saved settings couldn't be read, so this page is running on the defaults.
+     * Shows the debug report right away (rather than on a repeat): it's the only way we hear about it.
+     */
+    function reportSettingsLoadFailure(problem) {
+        showModal({
+            title: t("settingsLoad.title"),
+            role: "alertdialog",
+            message: t("settingsLoad.message"),
+            context: `config:load: ${problem}`,
+            escalate: true,
+            debugLead: t("settingsLoad.debugLead"),
+        });
+    }
     /** Clears the persisted failure counter. Exposed for the dev-only "reset" menu command. */
     function clearFailureCount() {
         return __awaiter(this, void 0, void 0, function* () {
@@ -1310,7 +1355,7 @@
     }
     /** Builds and shows the modal. Only one is shown at a time. */
     function showModal(opts) {
-        var _a;
+        var _a, _b;
         const { title, role, message, escalate } = opts;
         const report = escalate ? buildDebugReport((_a = opts.context) !== null && _a !== void 0 ? _a : "") : "";
         const handle = openModal({
@@ -1322,7 +1367,7 @@
       <p class="yfas-fb-msg"></p>
       ${escalate ? `
         <div class="yfas-fb-debug">
-          <p class="yfas-fb-debug-lead">${t("feedback.debug.lead")}</p>
+          <p class="yfas-fb-debug-lead">${(_b = opts.debugLead) !== null && _b !== void 0 ? _b : t("feedback.debug.lead")}</p>
           <ol class="yfas-fb-steps">
             <li>${t("feedback.debug.step1")}</li>
             <li>${t("feedback.debug.step2")}</li>
@@ -2234,7 +2279,17 @@
         el.dispatchEvent(new KeyboardEvent("keyup", opts));
     }
 
-    let canCompress;
+    /**
+     * The persisted script settings.
+     *
+     * Stored as plain JSON in GM storage under the keys the earlier `DataStore`-based version used, so
+     * existing settings carry over (including the compressed form it used to write).
+     *
+     * Loading never writes defaults over what's stored. If the stored settings can't be read, this page
+     * runs on the defaults in memory and {@linkcode initConfig} returns why, so the user can be told
+     * and the saved settings stay intact for the next page load. Only {@linkcode config.setData} (the
+     * settings panel's Save) and a successful format migration write to storage.
+     */
     /** Factory so the defaults object isn't shared by reference. */
     const getDefaultConfig = () => ({
         language: AUTO_LANG,
@@ -2247,41 +2302,158 @@
         thumbButtonPosition: "top-left",
         signedInCapture: true,
     });
-    const config = new userutils.DataStore({
-        id: "script-config",
-        defaultData: getDefaultConfig(),
-        // increment this value if the data format changes:
-        formatVersion: 3,
-        // functions that migrate data from older versions to newer ones. Each step is typed as
-        // `ScriptConfig` minus the fields added at or after it, so adding a field later means adding it to
-        // the `Omit`s of the earlier steps too (tsc flags any that are missed):
-        migrations: {
-            // v1 -> v2: added `thumbButtonPosition` (top-left was the only placement before)
-            2: (oldData) => (Object.assign(Object.assign({}, oldData), { thumbButtonPosition: "top-left" })),
-            // v2 -> v3: added `signedInCapture` (on, matching 0.11.0+ behaviour)
-            3: (oldData) => (Object.assign(Object.assign({}, oldData), { signedInCapture: true })),
+    /** Increment this when the stored format changes, and add a step to {@linkcode migrations}. */
+    const formatVersion = 3;
+    /**
+     * Functions that migrate data from older format versions to newer ones. Each step is typed as
+     * `ScriptConfig` minus the fields added at or after it, so adding a field later means adding it to
+     * the `Omit`s of the earlier steps too (tsc flags any that are missed).
+     */
+    const migrations = {
+        // v1 -> v2: added `thumbButtonPosition` (top-left was the only placement before)
+        2: (oldData) => (Object.assign(Object.assign({}, oldData), { thumbButtonPosition: "top-left" })),
+        // v2 -> v3: added `signedInCapture` (on, matching 0.11.0+ behaviour)
+        3: (oldData) => (Object.assign(Object.assign({}, oldData), { signedInCapture: true })),
+    };
+    // Storage keys, kept from the `DataStore` (id "script-config") the settings used to live in.
+    const dataKey = "_uucfg-script-config";
+    const versionKey = "_uucfgver-script-config";
+    /** Whether `dataKey` holds compressed data. Older versions always compressed; this one never does. */
+    const encodedKey = "_uucfgenc-script-config";
+    /** How often, and how far apart, to re-read storage that looks half-written or not ready yet. */
+    const readAttempts = 5;
+    const readRetryDelayMs = 300;
+    let cached = getDefaultConfig();
+    const config = {
+        /** A copy of the settings as last loaded or saved. */
+        getData() {
+            return Object.assign({}, cached);
         },
-        encodeData: (data) => canCompress ? userutils.compress(data, compressionFormat, "string") : data,
-        decodeData: (data) => canCompress ? userutils.decompress(data, compressionFormat, "string") : data,
-    });
+        /** Saves the settings and makes them current. */
+        setData(data) {
+            return __awaiter(this, void 0, void 0, function* () {
+                cached = Object.assign({}, data);
+                yield GM.setValue(dataKey, JSON.stringify(data));
+                yield GM.setValue(versionKey, formatVersion);
+                yield GM.setValue(encodedKey, false);
+            });
+        },
+        /**
+         * Re-reads the settings from storage, picking up changes saved from another tab. Keeps the current
+         * settings if storage can't be read. Returns whether anything changed.
+         */
+        reload() {
+            return __awaiter(this, void 0, void 0, function* () {
+                const before = JSON.stringify(cached);
+                const loaded = yield readStored();
+                if (loaded.ok)
+                    cached = loaded.data;
+                return JSON.stringify(cached) !== before;
+            });
+        },
+    };
+    /**
+     * Loads the settings once at start-up.
+     *
+     * @returns Why the stored settings couldn't be used (this page then runs on the defaults), or
+     *   `null` if they loaded fine. The caller tells the user once the page is ready for a dialog.
+     */
     function initConfig() {
         return __awaiter(this, void 0, void 0, function* () {
-            canCompress = yield compressionSupported();
-            yield config.loadData();
+            const loaded = yield readStored();
+            if (loaded.ok) {
+                cached = loaded.data;
+                return null;
+            }
+            cached = getDefaultConfig();
+            error(`Couldn't load the saved settings, using the defaults on this page: ${loaded.problem}`);
+            return loaded.problem;
         });
     }
-    function compressionSupported() {
+    /**
+     * Reads, decodes and migrates the stored settings. A first run (nothing stored) yields the defaults.
+     * Storage that looks half-written or not ready (a format version but no data) is re-read a few
+     * times before giving up, since the script manager may still be loading it at browser start-up.
+     */
+    function readStored() {
         return __awaiter(this, void 0, void 0, function* () {
-            if (typeof canCompress === "boolean")
-                return canCompress;
+            var _a, _b, _c;
+            let raw;
+            let storedVersion;
+            let lastError = "";
+            for (let attempt = 1; attempt <= readAttempts; attempt++) {
+                try {
+                    raw = yield GM.getValue(dataKey);
+                    storedVersion = yield GM.getValue(versionKey);
+                    if (typeof raw === "string")
+                        break;
+                    if (storedVersion === undefined)
+                        return { ok: true, data: getDefaultConfig() }; // first run: nothing saved yet
+                    lastError = `stored data is ${typeof raw} (format version ${String(storedVersion)})`;
+                }
+                catch (err) {
+                    lastError = `storage read failed: ${String(err)}`;
+                }
+                if (attempt < readAttempts) {
+                    warn(`Settings not readable yet (${lastError}), retrying (${attempt}/${readAttempts - 1})...`);
+                    yield new Promise(r => setTimeout(r, readRetryDelayMs));
+                }
+            }
+            if (typeof raw !== "string")
+                return { ok: false, problem: lastError };
+            let parsed;
             try {
-                yield userutils.compress(".", compressionFormat, "string");
-                return canCompress = true;
+                parsed = yield decode(raw);
             }
-            catch (e) {
-                return canCompress = false;
+            catch (err) {
+                return { ok: false, problem: `stored data (${raw.length} chars) couldn't be decoded: ${String(err)}` };
             }
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+                return { ok: false, problem: `stored data isn't a settings object (${typeof parsed})` };
+            const version = Number(storedVersion);
+            if (Number.isFinite(version) && version > formatVersion)
+                return { ok: false, problem: `stored format version ${version} is newer than this script's ${formatVersion}` };
+            let data = parsed;
+            const fromVersion = Number.isFinite(version) ? version : formatVersion;
+            if (fromVersion < formatVersion) {
+                try {
+                    for (let v = fromVersion + 1; v <= formatVersion; v++)
+                        data = ((_c = (_b = (_a = migrations)[v]) === null || _b === void 0 ? void 0 : _b.call(_a, data)) !== null && _c !== void 0 ? _c : data);
+                }
+                catch (err) {
+                    return { ok: false, problem: `migrating from format version ${fromVersion} failed: ${String(err)}` };
+                }
+            }
+            // Fill in anything missing (e.g. a field a hand-edited value dropped) from the defaults.
+            const result = Object.assign(Object.assign({}, getDefaultConfig()), data);
+            // Rewrite in the current plain format after a migration, or to retire the old compressed form.
+            if (fromVersion < formatVersion || !isPlainJson(raw)) {
+                try {
+                    yield config.setData(result);
+                    log(`Settings converted to format version ${formatVersion}.`);
+                }
+                catch (err) {
+                    warn("Couldn't rewrite the settings in the current format:", err);
+                }
+            }
+            return { ok: true, data: result };
         });
+    }
+    /**
+     * Parses stored settings: plain JSON, or the base64 + deflate-raw form versions up to 0.14.1 wrote.
+     * Tells them apart by content rather than by the stored "encoded" flag, which those versions set
+     * even when they had stored plain JSON.
+     */
+    function decode(raw) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (isPlainJson(raw))
+                return JSON.parse(raw);
+            return JSON.parse(yield userutils.decompress(raw, compressionFormat, "string"));
+        });
+    }
+    /** Plain settings JSON is an object; the old compressed form is base64, which never starts with `{`. */
+    function isPlainJson(raw) {
+        return raw.trimStart().startsWith("{");
     }
 
     /**
@@ -2700,6 +2872,7 @@
      */
     function captureAndHandoff() {
         return __awaiter(this, arguments, void 0, function* (preferPickedTrack = false) {
+            yield config.reload(); // pick up settings saved from another tab since this one loaded
             const cfg = config.getData();
             const preferredLangs = cfg.preferredLangs.split(",").map(s => s.trim()).filter(Boolean);
             const result = yield getCurrentSubtitles(Object.assign(Object.assign({}, (preferredLangs.length > 0 ? { preferredLangs } : {})), { preferPickedTrack }));
@@ -2834,15 +3007,19 @@
      */
     const overlayId = "yfas-settings-overlay";
     const styleRef = "yfas-settings";
-    /** Opens the settings modal, prefilled from the current config. */
+    /** Opens the settings modal, prefilled from the saved config. */
     function openSettings() {
-        const data = config.getData();
-        const handle = openModal({
-            id: overlayId,
-            label: t("settings.dialogLabel"),
-            // Text lives in the locale dictionaries; markup carries `data-i18n*` hooks filled by `localize()`
-            // below, so the whole panel can be re-rendered in another language without rebuilding it.
-            innerHtml: `
+        return __awaiter(this, void 0, void 0, function* () {
+            // Re-read first: prefilling from settings this tab loaded earlier, then saving, would overwrite
+            // whatever was saved from another tab in the meantime.
+            yield config.reload();
+            const data = config.getData();
+            const handle = openModal({
+                id: overlayId,
+                label: t("settings.dialogLabel"),
+                // Text lives in the locale dictionaries; markup carries `data-i18n*` hooks filled by `localize()`
+                // below, so the whole panel can be re-rendered in another language without rebuilding it.
+                innerHtml: `
       <h2 class="yfas-modal-title" data-i18n="settings.title"></h2>
 
       <label class="yfas-field">
@@ -2906,108 +3083,109 @@
         <button type="button" class="yfas-modal-btn yfas-modal-btn--secondary" data-action="cancel" data-i18n="settings.cancel"></button>
         <button type="button" class="yfas-modal-btn yfas-modal-btn--primary" data-action="save" data-i18n="settings.save"></button>
       </div>`,
-        });
-        if (!handle)
-            return; // already open
-        if (!document.getElementById(`global-style-${styleRef}`))
-            addStyle(settingsStyle, styleRef);
-        const { overlay, close } = handle;
-        const providerEl = overlay.querySelector("[data-field='provider']");
-        const providerNoteEl = overlay.querySelector("[data-role='provider-note']");
-        const languageEl = overlay.querySelector("[data-field='language']");
-        const promptEl = overlay.querySelector("[data-field='promptTemplate']");
-        const langEl = overlay.querySelector("[data-field='preferredLangs']");
-        const tsEl = overlay.querySelector("[data-field='includeTimestamps']");
-        const autoEl = overlay.querySelector("[data-field='autoSubmit']");
-        const thumbPosEl = overlay.querySelector("[data-field='thumbButtonPosition']");
-        const signedInEl = overlay.querySelector("[data-field='signedInCapture']");
-        /** The sign-in option only affects the thumbnail button, so grey it out while that's off. */
-        const syncSignedInEnabled = () => {
-            signedInEl.disabled = thumbPosEl.value === "off";
-        };
-        thumbPosEl.addEventListener("change", syncSignedInEnabled);
-        // The raw language setting the user has picked (persisted verbatim: `"auto"` or a locale code) and
-        // the concrete locale it currently resolves to (used to render the panel and provider note).
-        let selectedLangSetting = data.language;
-        let previewLang = resolveLanguage(selectedLangSetting);
-        /** Rebuilds the provider `<option>`s in `lang` (only the "(recommended)" suffix is translated). */
-        const buildProviderOptions = (lang) => {
-            const selected = providerEl.value || data.provider;
-            setInnerHtml(providerEl, providers
-                .map(p => `<option value="${p.id}">${p.label}${p.recommended ? translate(lang, "settings.provider.recommended") : ""}</option>`)
-                .join(""));
-            providerEl.value = selected;
-        };
-        /** True when the prompt box still shows a built-in default (so it should track the language). */
-        const promptIsDefault = () => promptEl.value.trim() === "" || promptEl.value.trim() === translate(previewLang, "prompt.default").trim();
-        /** Renders every translatable part of the panel in `lang` (static labels + the dynamic bits). */
-        const localize = (lang) => {
-            applyI18n(overlay, setInnerHtml, lang);
-            buildProviderOptions(lang);
-            providerNoteEl.textContent = translate(lang, getProviderById(providerEl.value).note);
-        };
-        // Prefill from config, then localize.
-        languageEl.value = selectedLangSetting;
-        promptEl.value = data.promptTemplate.trim() ? data.promptTemplate : translate(previewLang, "prompt.default");
-        langEl.value = data.preferredLangs;
-        tsEl.checked = data.includeTimestamps;
-        autoEl.checked = data.autoSubmit;
-        thumbPosEl.value = data.thumbButtonPosition;
-        signedInEl.checked = data.signedInCapture;
-        syncSignedInEnabled();
-        localize(previewLang);
-        // Keep the provider note in sync with the dropdown.
-        providerEl.addEventListener("change", () => {
-            providerNoteEl.textContent = translate(previewLang, getProviderById(providerEl.value).note);
-        });
-        // Switching the interface language re-renders the panel live. If the prompt is still an unmodified
-        // default, swap it to the newly selected language's default too (per the "auto-switch" behaviour).
-        languageEl.addEventListener("change", () => {
-            const wasDefaultPrompt = promptIsDefault();
-            selectedLangSetting = languageEl.value;
-            previewLang = resolveLanguage(selectedLangSetting);
-            localize(previewLang);
-            if (wasDefaultPrompt)
-                promptEl.value = translate(previewLang, "prompt.default");
-        });
-        overlay.querySelector("[data-action='cancel']").addEventListener("click", close);
-        overlay.querySelector("[data-action='reset']").addEventListener("click", () => {
-            providerEl.value = defaultProvider.id;
-            selectedLangSetting = AUTO_LANG;
-            languageEl.value = AUTO_LANG;
-            previewLang = resolveLanguage(AUTO_LANG);
-            localize(previewLang);
-            promptEl.value = translate(previewLang, "prompt.default");
-            langEl.value = "";
-            tsEl.checked = true;
-            autoEl.checked = true;
-            thumbPosEl.value = getDefaultConfig().thumbButtonPosition;
-            signedInEl.checked = getDefaultConfig().signedInCapture;
-            syncSignedInEnabled();
-        });
-        overlay.querySelector("[data-action='save']").addEventListener("click", () => {
-            void config.setData({
-                language: selectedLangSetting,
-                provider: providerEl.value,
-                // Empty = follow the language; store "" when the box still shows a built-in default.
-                promptTemplate: promptIsDefault() ? "" : promptEl.value,
-                preferredLangs: langEl.value.trim(),
-                includeTimestamps: tsEl.checked,
-                autoSubmit: autoEl.checked,
-                thumbButtonPosition: thumbPosEl.value,
-                signedInCapture: signedInEl.checked,
             });
-            // Let live UI (the thumbnail buttons) pick up the new settings without a reload.
-            window.dispatchEvent(new Event("yfas-config-changed"));
-            // Apply the chosen language immediately so the rest of the page updates without a reload.
-            // `previewLang` already holds resolveLanguage(selectedLangSetting) (kept in sync above).
-            if (previewLang !== getActiveLanguage()) {
-                setActiveLanguage(previewLang);
-                window.dispatchEvent(new Event("yfas-lang-changed"));
-            }
-            close();
+            if (!handle)
+                return; // already open
+            if (!document.getElementById(`global-style-${styleRef}`))
+                addStyle(settingsStyle, styleRef);
+            const { overlay, close } = handle;
+            const providerEl = overlay.querySelector("[data-field='provider']");
+            const providerNoteEl = overlay.querySelector("[data-role='provider-note']");
+            const languageEl = overlay.querySelector("[data-field='language']");
+            const promptEl = overlay.querySelector("[data-field='promptTemplate']");
+            const langEl = overlay.querySelector("[data-field='preferredLangs']");
+            const tsEl = overlay.querySelector("[data-field='includeTimestamps']");
+            const autoEl = overlay.querySelector("[data-field='autoSubmit']");
+            const thumbPosEl = overlay.querySelector("[data-field='thumbButtonPosition']");
+            const signedInEl = overlay.querySelector("[data-field='signedInCapture']");
+            /** The sign-in option only affects the thumbnail button, so grey it out while that's off. */
+            const syncSignedInEnabled = () => {
+                signedInEl.disabled = thumbPosEl.value === "off";
+            };
+            thumbPosEl.addEventListener("change", syncSignedInEnabled);
+            // The raw language setting the user has picked (persisted verbatim: `"auto"` or a locale code) and
+            // the concrete locale it currently resolves to (used to render the panel and provider note).
+            let selectedLangSetting = data.language;
+            let previewLang = resolveLanguage(selectedLangSetting);
+            /** Rebuilds the provider `<option>`s in `lang` (only the "(recommended)" suffix is translated). */
+            const buildProviderOptions = (lang) => {
+                const selected = providerEl.value || data.provider;
+                setInnerHtml(providerEl, providers
+                    .map(p => `<option value="${p.id}">${p.label}${p.recommended ? translate(lang, "settings.provider.recommended") : ""}</option>`)
+                    .join(""));
+                providerEl.value = selected;
+            };
+            /** True when the prompt box still shows a built-in default (so it should track the language). */
+            const promptIsDefault = () => promptEl.value.trim() === "" || promptEl.value.trim() === translate(previewLang, "prompt.default").trim();
+            /** Renders every translatable part of the panel in `lang` (static labels + the dynamic bits). */
+            const localize = (lang) => {
+                applyI18n(overlay, setInnerHtml, lang);
+                buildProviderOptions(lang);
+                providerNoteEl.textContent = translate(lang, getProviderById(providerEl.value).note);
+            };
+            // Prefill from config, then localize.
+            languageEl.value = selectedLangSetting;
+            promptEl.value = data.promptTemplate.trim() ? data.promptTemplate : translate(previewLang, "prompt.default");
+            langEl.value = data.preferredLangs;
+            tsEl.checked = data.includeTimestamps;
+            autoEl.checked = data.autoSubmit;
+            thumbPosEl.value = data.thumbButtonPosition;
+            signedInEl.checked = data.signedInCapture;
+            syncSignedInEnabled();
+            localize(previewLang);
+            // Keep the provider note in sync with the dropdown.
+            providerEl.addEventListener("change", () => {
+                providerNoteEl.textContent = translate(previewLang, getProviderById(providerEl.value).note);
+            });
+            // Switching the interface language re-renders the panel live. If the prompt is still an unmodified
+            // default, swap it to the newly selected language's default too (per the "auto-switch" behaviour).
+            languageEl.addEventListener("change", () => {
+                const wasDefaultPrompt = promptIsDefault();
+                selectedLangSetting = languageEl.value;
+                previewLang = resolveLanguage(selectedLangSetting);
+                localize(previewLang);
+                if (wasDefaultPrompt)
+                    promptEl.value = translate(previewLang, "prompt.default");
+            });
+            overlay.querySelector("[data-action='cancel']").addEventListener("click", close);
+            overlay.querySelector("[data-action='reset']").addEventListener("click", () => {
+                providerEl.value = defaultProvider.id;
+                selectedLangSetting = AUTO_LANG;
+                languageEl.value = AUTO_LANG;
+                previewLang = resolveLanguage(AUTO_LANG);
+                localize(previewLang);
+                promptEl.value = translate(previewLang, "prompt.default");
+                langEl.value = "";
+                tsEl.checked = true;
+                autoEl.checked = true;
+                thumbPosEl.value = getDefaultConfig().thumbButtonPosition;
+                signedInEl.checked = getDefaultConfig().signedInCapture;
+                syncSignedInEnabled();
+            });
+            overlay.querySelector("[data-action='save']").addEventListener("click", () => {
+                void config.setData({
+                    language: selectedLangSetting,
+                    provider: providerEl.value,
+                    // Empty = follow the language; store "" when the box still shows a built-in default.
+                    promptTemplate: promptIsDefault() ? "" : promptEl.value,
+                    preferredLangs: langEl.value.trim(),
+                    includeTimestamps: tsEl.checked,
+                    autoSubmit: autoEl.checked,
+                    thumbButtonPosition: thumbPosEl.value,
+                    signedInCapture: signedInEl.checked,
+                });
+                // Let live UI (the thumbnail buttons) pick up the new settings without a reload.
+                window.dispatchEvent(new Event("yfas-config-changed"));
+                // Apply the chosen language immediately so the rest of the page updates without a reload.
+                // `previewLang` already holds resolveLanguage(selectedLangSetting) (kept in sync above).
+                if (previewLang !== getActiveLanguage()) {
+                    setActiveLanguage(previewLang);
+                    window.dispatchEvent(new Event("yfas-lang-changed"));
+                }
+                close();
+            });
+            promptEl.focus();
         });
-        promptEl.focus();
     }
     const settingsStyle = `
 .yfas-field {
@@ -3215,6 +3393,7 @@ select.yfas-input {
                 return;
             setBusy$1(btn, true);
             try {
+                yield config.reload(); // pick up settings saved from another tab since this one loaded
                 const cfg = config.getData();
                 const preferredLangs = cfg.preferredLangs.split(",").map(s => s.trim()).filter(Boolean);
                 const opts = Object.assign(Object.assign({}, (preferredLangs.length > 0 ? { preferredLangs } : {})), { signedIn: cfg.signedInCapture });
@@ -3284,6 +3463,8 @@ select.yfas-input {
         addStyle(thumbnailStyle, "yfas-thumb");
         applyPosition();
         window.addEventListener("yfas-config-changed", applyPosition);
+        // The label names the chosen AI, which a settings change may have switched.
+        window.addEventListener("yfas-config-changed", relabelButtons);
         // Event delegation over the whole body: cheaper than observing every list container, and it
         // naturally covers thumbnails added later by SPA navigation and infinite scroll.
         document.body.addEventListener("pointerover", onPointerOver, { capture: true, passive: true });
@@ -3382,7 +3563,27 @@ select.yfas-input {
         window.addEventListener("yt-navigate-finish", syncButtonForPage);
         // Re-label the button in place when the user changes the interface language in settings.
         window.addEventListener("yfas-lang-changed", relabelButton);
+        // The label names the chosen AI, which a settings change may have switched.
+        window.addEventListener("yfas-config-changed", relabelButton);
+        // Settings saved in another tab: pick them up when this tab comes back into view.
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible")
+                void applySettingsFromOtherTabs();
+        });
         syncButtonForPage();
+    }
+    /** Reloads the settings and, if another tab changed them, updates this tab's live UI to match. */
+    function applySettingsFromOtherTabs() {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (!(yield config.reload()))
+                return;
+            window.dispatchEvent(new Event("yfas-config-changed"));
+            const lang = resolveLanguage(config.getData().language);
+            if (lang !== getActiveLanguage()) {
+                setActiveLanguage(lang);
+                window.dispatchEvent(new Event("yfas-lang-changed"));
+            }
+        });
     }
     /** Whether the current location is a page that should carry the summary button. */
     function isWatchPage() {
@@ -3438,7 +3639,7 @@ select.yfas-input {
                 stopObserving();
         }, settleMs);
     }
-    /** Re-applies the current interface language to an already-injected button (after a language change). */
+    /** Re-applies the current language and chosen AI to an already-injected button (after a settings change). */
     function relabelButton() {
         const split = document.getElementById(btnId);
         if (!split)
@@ -3481,7 +3682,7 @@ select.yfas-input {
         const mainBtn = split.querySelector(".yfas-main");
         const gearBtn = split.querySelector(".yfas-settings");
         onInteraction(mainBtn, () => void onSummaryClick(mainBtn));
-        onInteraction(gearBtn, () => openSettings());
+        onInteraction(gearBtn, () => void openSettings());
         likeDislike.before(split);
         void watchCaptionAvailability(mainBtn);
     }
@@ -3576,13 +3777,15 @@ select.yfas-input {
 }
 `;
 
+    /** Why the saved settings couldn't be loaded, if they couldn't; reported once the DOM is ready. */
+    let configLoadProblem = null;
     /** Runs when the userscript is loaded initially */
     function init() {
         return __awaiter(this, void 0, void 0, function* () {
             // Must run at document-start, before the YouTube player issues its timedtext requests.
             if (location.hostname.endsWith("youtube.com"))
                 installTimedtextInterceptor();
-            yield initConfig();
+            configLoadProblem = yield initConfig();
             // Resolve the interface language now that the saved config (and its `language` field) is loaded.
             initI18n(config.getData().language);
             if (domLoaded)
@@ -3608,6 +3811,9 @@ select.yfas-input {
                 // The script matches YouTube and every supported AI provider - run only the relevant side.
                 if (location.hostname.endsWith("youtube.com")) {
                     initYoutube();
+                    // Only the YouTube side uses the settings, so that's where a load problem is worth telling.
+                    if (configLoadProblem)
+                        reportSettingsLoadFailure(configLoadProblem);
                 }
                 else {
                     const provider = getProviderByHost(location.hostname);
